@@ -1,0 +1,169 @@
+---
+title: "GraphRAG: Augmenting LLMs With Knowledge Graphs for Enterprise Reasoning"
+date: "2026-05-22"
+author: "Dinesh Dhandhal"
+summary: "Standard RAG retrieves text chunks by similarity. But enterprise questions often require understanding relationships — 'which vendors supply components to products that failed quality inspection last quarter?' GraphRAG combines knowledge graphs with vector retrieval to give LLMs structured relational reasoning alongside semantic search."
+tags: ["GraphRAG", "Knowledge Graphs", "RAG", "Enterprise AI", "LLM", "Generative AI"]
+keywords: ["GraphRAG", "Knowledge Graphs", "RAG", "Neo4j", "Enterprise AI", "ATMA AI", "AI Consulting", "Relational Reasoning", "Entity Extraction", "Graph Database", "Structured Data"]
+---
+
+Traditional Retrieval-Augmented Generation retrieves text chunks based on semantic similarity. Ask "What is our refund policy?" and vector search finds the relevant policy document. This works well for factual lookups.
+
+But enterprise reasoning is rarely about isolated facts. It is about **relationships between entities**:
+
+- "Which customers bought products from suppliers we're considering dropping?"
+- "What is the chain of dependencies if this vendor's delivery is delayed by 2 weeks?"
+- "Who approved the budget changes that led to the project overruns last quarter?"
+
+These questions require traversing relationships — exactly what knowledge graphs excel at and vector search cannot do.
+
+## The Limitations of Standard RAG
+
+Standard RAG operates on a flat document space:
+
+```
+Query → Embed → Search Vector Store → Retrieve Top-K Chunks → LLM → Answer
+```
+
+**Problems with this approach for relational questions:**
+
+1. **No relationship awareness** — Chunks are independent. The system doesn't know that Entity A and Entity B are connected.
+2. **Context fragmentation** — Related information split across different documents is retrieved independently, without the connecting thread.
+3. **Multi-hop reasoning failure** — Questions requiring 2+ logical steps ("Find X, then find things related to X, then filter by Y") cannot be answered by retrieving individual chunks.
+
+## What GraphRAG Adds
+
+GraphRAG augments the retrieval step with a knowledge graph that stores entities and their relationships.
+
+```
+Query
+  │
+  ├──▶ Vector Search (semantic similarity) ──▶ Text Chunks
+  │
+  └──▶ Graph Traversal (relational reasoning) ──▶ Connected Entities
+  │
+  └──▶ Merge Context ──▶ LLM ──▶ Answer
+```
+
+### The Knowledge Graph
+
+A knowledge graph represents information as **entities** (nodes) and **relationships** (edges):
+
+```
+[Customer: Acme Corp] ──purchased──▶ [Product: Widget X]
+[Product: Widget X] ──supplied_by──▶ [Vendor: PartsCo]
+[Vendor: PartsCo] ──located_in──▶ [Region: Southeast Asia]
+[Product: Widget X] ──failed──▶ [QA Inspection: Q3-2026-047]
+```
+
+Now when asked "Which customers are affected by the PartsCo delivery delay?", the system can:
+1. Start at `PartsCo`.
+2. Traverse `supplied_by` edges to find products.
+3. Traverse `purchased` edges to find customers.
+4. Return a precise, complete answer — not a probabilistic similarity match.
+
+## Architecture
+
+### 1. Knowledge Graph Construction
+
+Building the graph from enterprise data:
+
+**Automated entity extraction:**
+```python
+# Use an LLM to extract entities and relationships from documents
+extraction_prompt = """
+Extract entities and relationships from the following text.
+Output as JSON with format:
+{
+  "entities": [{"name": "...", "type": "...", "properties": {...}}],
+  "relationships": [{"source": "...", "target": "...", "type": "...", "properties": {...}}]
+}
+"""
+```
+
+**Entity resolution:** Different documents refer to the same entity differently ("IBM", "International Business Machines", "IBM Corp"). Entity resolution merges these into a single canonical node.
+
+**Graph storage:** Neo4j, Amazon Neptune, or Apache AGE (PostgreSQL extension) for enterprises that want to stay on PostgreSQL.
+
+### 2. Hybrid Retrieval
+
+At query time, both retrieval paths execute in parallel:
+
+**Vector path:** Standard semantic search over chunked documents.
+
+**Graph path:**
+1. Extract entities from the query.
+2. Match entities to graph nodes.
+3. Traverse relationships to find connected entities and context.
+4. Convert traversal results to natural language context.
+
+```cypher
+// Cypher query: Find all customers affected by vendor delays
+MATCH (v:Vendor {name: "PartsCo"})-[:SUPPLIES]->(p:Product)<-[:PURCHASED]-(c:Customer)
+WHERE v.delivery_status = "DELAYED"
+RETURN c.name, p.name, v.expected_delay
+```
+
+### 3. Context Merging
+
+The LLM receives both vector-retrieved chunks and graph-retrieved relational context:
+
+```
+System: You are an enterprise analyst. Answer based on the provided context.
+
+--- Vector Context (semantic) ---
+[Retrieved document chunks about PartsCo, delivery schedules, etc.]
+
+--- Graph Context (relational) ---
+Entity: PartsCo (Vendor)
+  - Supplies: Widget X, Component Y, Assembly Z
+  - Delivery Status: DELAYED (est. 14 days)
+  - Affected Customers: Acme Corp (Widget X), TechStart Inc (Component Y)
+  - Affected Products: Widget X (12 units on order), Component Y (340 units)
+
+User: Which customers are affected by the PartsCo delivery delay and what is the impact?
+```
+
+## Community Summaries: The Microsoft GraphRAG Approach
+
+Microsoft's GraphRAG paper introduced **community detection** — clustering entities in the knowledge graph into communities, then generating LLM summaries of each community. These community summaries enable high-level reasoning:
+
+- "What are the main themes across our customer complaints?" (community-level)
+- "How does our supply chain relate to geopolitical risks?" (cross-community)
+
+This is particularly effective for **global questions** that traditional RAG handles poorly because no single chunk contains the answer.
+
+## Practical Considerations
+
+### Graph Maintenance
+
+Knowledge graphs must be kept current:
+- **Incremental updates** — As new documents arrive, extract new entities and relationships, merge with existing graph.
+- **Conflict resolution** — When two sources disagree about a relationship, the system needs a strategy (prefer most recent, prefer most authoritative, flag for human review).
+- **Staleness detection** — Relationships have temporal validity. A supplier contract that expired is no longer relevant.
+
+### Cost vs. Benefit
+
+GraphRAG adds significant complexity:
+- Graph construction requires LLM calls for entity extraction (costly at scale).
+- Graph storage and query infrastructure adds operational overhead.
+- Entity resolution is a hard problem that requires ongoing tuning.
+
+**Use GraphRAG when:** Questions are relational, involve multi-hop reasoning, or require global summarization.
+
+**Use standard RAG when:** Questions are factual lookups, search over unstructured text, or direct document retrieval.
+
+### Evaluation
+
+Standard RAG metrics (precision, recall, faithfulness) apply, plus:
+- **Relational accuracy** — Are the relationships in the answer correct?
+- **Completeness** — Did the system find all relevant connected entities?
+- **Path correctness** — Is the multi-hop reasoning path valid?
+
+## Our Implementation at ATMA-AI
+
+At ATMA-AI, we deploy GraphRAG for enterprises with complex relational data — supply chains, organizational hierarchies, regulatory dependency networks. Our neural pipeline handles knowledge graph construction, entity resolution, and hybrid retrieval orchestration, making enterprise data not just searchable but truly *understandable* by AI agents.
+
+---
+
+*Need AI that understands relationships in your data? [Talk to our data engineering team](/contact).*
