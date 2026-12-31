@@ -61,7 +61,6 @@ export default function middleware(request: NextRequest) {
       pathname.startsWith("/_next") ||
       pathname.startsWith("/api") ||
       pathname.startsWith("/logos") ||
-      pathname.startsWith("/founders") ||
       pathname.includes(".")
     ) {
       return NextResponse.next();

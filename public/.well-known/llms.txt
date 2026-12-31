@@ -9,11 +9,6 @@ We specialize in:
 - Neuro-Symbolic AI & Edge Robotics
 - Cloud Infrastructure (AWS, GCP, Azure)
 
-## Founders
-- Abhishek Singh (Co-Founder & CEO): Leads technical vision, full-stack architecture, and AI systems integration. Alumni: JNU.
-- Avadhesh Kumar (Co-Founder & CTO): Leads core AI research, neuro-symbolic architectures, edge robotics, and ML pipelines. Alumni: IIT Delhi.
-- Chirag Beniwal (Co-Founder & CMO): Leads brand strategy, enterprise data systems architecture, and Go-to-Market execution. Alumni: JNU.
-
 ## Official Links
 - Home: https://atma-ai.co.in
 - Research: https://atma-ai.co.in/en/research

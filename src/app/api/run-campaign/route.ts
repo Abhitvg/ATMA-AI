@@ -81,8 +81,8 @@ async function generateDemo(leadData: LeadData) {
 
 async function generateOutreach(leadData: LeadData, demoLink: string, companyName: string) {
   const url = leadData.url || '#';
-  let email1 = `Hi {{first_name}},\n\nI noticed ${companyName} could benefit from Enterprise AI automation.\n\nMy team at Atma AI built a quick prototype specifically trained on your website (${url}):\n${demoLink}\n\nLet me know if you'd like to chat about how this could save your team hundreds of hours.\n\nBest,\nAbhishek`;
-  const email2 = `Hi {{first_name}},\n\nJust floating this to the top of your inbox. Did you get a chance to check out the AI prototype we built for ${companyName}? (${demoLink})\n\nHappy to schedule a quick 10-min technical briefing if it looks interesting.\n\nBest,\nAbhishek`;
+  let email1 = `Hi {{first_name}},\n\nI noticed ${companyName} could benefit from Enterprise AI automation.\n\nMy team at Atma AI built a quick prototype specifically trained on your website (${url}):\n${demoLink}\n\nLet me know if you'd like to chat about how this could save your team hundreds of hours.\n\nBest,\nATMA AI Team`;
+  const email2 = `Hi {{first_name}},\n\nJust floating this to the top of your inbox. Did you get a chance to check out the AI prototype we built for ${companyName}? (${demoLink})\n\nHappy to schedule a quick 10-min technical briefing if it looks interesting.\n\nBest,\nATMA AI Team`;
 
   if (process.env.GEMINI_API_KEY) {
     try {
@@ -90,7 +90,7 @@ async function generateOutreach(leadData: LeadData, demoLink: string, companyNam
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
-        contents: `Write a cold email to the decision maker at ${companyName}.\nWebsite context: ${(leadData.description || '').substring(0, 500)}\nGoal: Get them to click this custom AI prototype demo link: ${demoLink}\nTone: Professional, direct, technical, short (under 100 words).\nSign off as Abhishek Singh, CEO at Atma AI.`
+        contents: `Write a cold email to the decision maker at ${companyName}.\nWebsite context: ${(leadData.description || '').substring(0, 500)}\nGoal: Get them to click this custom AI prototype demo link: ${demoLink}\nTone: Professional, direct, technical, short (under 100 words).\nSign off as the ATMA AI Team.`
       });
 
       if (response.text) {

@@ -36,7 +36,7 @@ Based on your current operations, Atma AI estimates an annual savings of **$${sa
 - **Investment**: $15,000 - $30,000
 
 ## Next Steps
-Reply to this email to schedule a technical discovery call with our founders.
+Reply to this email to schedule a technical discovery call with our team.
       `;
     } else {
       proposalMd = `

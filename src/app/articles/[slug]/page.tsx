@@ -9,9 +9,6 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, User } from "lucide-react";
 
 /* ── Author data ── */
 const authors: Record<string, { role: string; bio: string }> = {
-  "Abhishek Singh": { role: "Co-Founder & CEO, ATMA-AI", bio: "Full-stack AI architect with expertise in LLM deployment and enterprise systems. JNU alumnus." },
-  "Avadhesh Kumar": { role: "Co-Founder & CTO, ATMA-AI", bio: "Edge AI & neuro-symbolic systems specialist. IIT Delhi alumnus with deep ML research experience." },
-  "Chirag Beniwal": { role: "Co-Founder & CMO, ATMA-AI", bio: "Data engineering and backend architecture expert. JNU alumnus focused on scalable enterprise systems." },
   "Ayush Chaurasia": { role: "Assistant Professor, KIET", bio: "Academic researcher specializing in machine learning, computer vision, and AI system design." },
   "Saurabh Kumar": { role: "IT Engineer, IBM", bio: "Enterprise infrastructure and cloud computing specialist with deep experience in production AI systems." },
   "Naman Sharma": { role: "ETO, Eastern Pacific Shipping", bio: "Maritime technology officer bringing cross-industry perspective on IoT, automation, and AI-driven operations." },

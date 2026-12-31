@@ -45,15 +45,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "ATMA Consultancy",
       "ATMA AI",
       "AI consultancy India",
-      "Abhishek Singh consultant",
       "LLM deployment India",
       "enterprise architecture India",
       "neuro-symbolic AI",
-    ],
-    authors: [
-      { name: "Abhishek Singh", url: "https://atma-ai.co.in/about" },
-      { name: "Avadhesh Kumar", url: "https://atma-ai.co.in/about" },
-      { name: "Chirag Beniwal", url: "https://atma-ai.co.in/about" },
     ],
     creator: "ATMA Consultancy Services",
     publisher: "ATMA Consultancy Services",
@@ -135,7 +129,7 @@ export default function RootLayout({
                 cssSelector: [".text-fluid-h2", ".text-fluid-p"]
               },
               description:
-                "Elite AI and IT consultancy founded by IIT Delhi & JNU alumni. Specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics. Based in Saket, New Delhi.",
+                "Elite AI and IT consultancy specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics. Based in Saket, New Delhi.",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "A-2, Yadav Complex, A-block, Saket",
@@ -156,45 +150,6 @@ export default function RootLayout({
                 areaServed: ["IN", "US", "GB", "AE"],
                 availableLanguage: ["English", "Hindi"],
               },
-              founder: [
-                {
-                  "@type": "Person",
-                  name: "Abhishek Singh",
-                  jobTitle: "Co-Founder & CEO",
-                  alumniOf: { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
-                  knowsAbout: ["AI Systems", "Full-Stack Architecture", "Web Development", "Machine Learning"],
-                  sameAs: [
-                    "https://www.linkedin.com/in/abhisheksingh22141",
-                  ],
-                },
-                {
-                  "@type": "Person",
-                  name: "Avadhesh Kumar",
-                  jobTitle: "Co-Founder & CTO",
-                  alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Delhi" },
-                  knowsAbout: ["Machine Learning", "Cloud Infrastructure", "EdTech", "Neuro-Symbolic AI"],
-                  sameAs: [
-                    "https://www.linkedin.com/in/avadhak",
-                  ],
-                },
-                {
-                  "@type": "Person",
-                  name: "Chirag Beniwal",
-                  jobTitle: "Co-Founder & CMO",
-                  alumniOf: { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
-                  knowsAbout: ["Enterprise Systems", "Data Engineering", "Backend Architecture"],
-                  sameAs: [
-                    "https://www.linkedin.com/in/chirag-beniwal-08691a1b4",
-                  ],
-                },
-                {
-                  "@type": "Person",
-                  name: "Kumar Pratyay",
-                  jobTitle: "Co-Founder & CFO",
-                  alumniOf: { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
-                  knowsAbout: ["Full-Stack Development", "Management", "Computer Science"],
-                },
-              ],
               knowsAbout: [
                 "Artificial Intelligence",
                 "Machine Learning",
@@ -243,8 +198,6 @@ export default function RootLayout({
               sameAs: [
                 "https://www.instagram.com/atma.tvg",
                 "https://www.linkedin.com/company/atma-research-consultancy",
-                "https://www.linkedin.com/in/avadhak",
-                "https://www.linkedin.com/in/chirag-beniwal-08691a1b4",
               ],
             }),
           }}

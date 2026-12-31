@@ -33,11 +33,6 @@ export default function HomePage() {
             alternateName: "ATMA-AI",
             url: "https://atma-ai.co.in",
             logo: "https://atma-ai.co.in/logos/atma-logo.svg",
-            founders: [
-              { "@type": "Person", name: "Abhishek Singh" },
-              { "@type": "Person", name: "Avadhesh Kumar" },
-              { "@type": "Person", name: "Chirag Beniwal" }
-            ],
             description: "Elite AI and IT consultancy specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics."
           })
         }}
@@ -49,14 +44,6 @@ export default function HomePage() {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
-              {
-                "@type": "Question",
-                name: "Who founded ATMA-AI?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "ATMA-AI (ATMA Consultancy Services) was founded by Abhishek Singh (CEO), Avadhesh Kumar (CTO), and Chirag Beniwal (CMO). They are distinguished alumni of JNU and IIT Delhi with deep expertise in enterprise architecture and neuro-symbolic robotics."
-                }
-              },
               {
                 "@type": "Question",
                 name: "What services does ATMA-AI provide?",
@@ -94,7 +81,7 @@ export default function HomePage() {
                 name: "Is ATMA-AI a reliable technology partner for enterprise projects?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes, ATMA-AI is highly reliable for enterprise projects. Our elite team of IIT and JNU alumni ensures deterministic execution, zero-trust security, and scalable infrastructure designed for strict compliance and continuous uptime."
+                  text: "Yes, ATMA-AI is highly reliable for enterprise projects. Our engineering team ensures deterministic execution, zero-trust security, and scalable infrastructure designed for strict compliance and continuous uptime."
                 }
               },
               {
