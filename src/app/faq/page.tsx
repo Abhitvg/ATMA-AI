@@ -77,7 +77,19 @@ export default function FAQPage() {
           {faqs.map((faq, index) => (
             <div key={index} className="glass-card p-6 rounded-2xl">
               <h2 className="text-xl font-bold font-heading text-primary-light mb-3">{faq.q}</h2>
-              <p className="text-muted leading-relaxed">{faq.a}</p>
+              <p className="text-muted leading-relaxed">
+                {faq.a.includes("contact.atma.ai@gmail.com") ? (
+                  <>
+                    {faq.a.split("contact.atma.ai@gmail.com")[0]}
+                    <a href="mailto:contact.atma.ai@gmail.com" className="text-accent hover:underline">
+                      contact.atma.ai@gmail.com
+                    </a>
+                    {faq.a.split("contact.atma.ai@gmail.com")[1]}
+                  </>
+                ) : (
+                  faq.a
+                )}
+              </p>
             </div>
           ))}
         </div>

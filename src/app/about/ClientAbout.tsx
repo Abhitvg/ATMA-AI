@@ -94,7 +94,7 @@ export default function About() {
                     ATMA Consultancy Services was established with a singular belief: that India&apos;s brightest technical minds could solve the world&apos;s most complex enterprise challenges — if given the right framework.
                   </p>
                   <p>
-                    We met in the corridors of JNU and IIT, where late-night research sessions and intense technical debates forged not just friendships, but a shared standard of excellence. When we stepped into industry, we found a gap — between what AI and IT could achieve and what most agencies were delivering.
+                    Through years of research and production engineering, we saw a persistent gap — between what AI and IT could achieve and what most agencies were delivering.
                   </p>
                   <p>
                     ATMA exists to close that gap. We don&apos;t just write code — we engineer strategic advantages. Whether it&apos;s deploying large language models for enterprise automation, architecting high-traffic e-commerce ecosystems, or contributing to critical open-source civic tech, we apply the same rigorous standard.

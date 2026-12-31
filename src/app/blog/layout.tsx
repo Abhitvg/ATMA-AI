@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Blog — AI Insights, Strategy & Industry Perspectives",
   description:
-    "The ATMA blog: expert perspectives on AI strategy, enterprise architecture, machine learning deployment, and digital transformation from IIT Delhi & JNU alumni.",
+    "The ATMA blog: expert perspectives on AI strategy, enterprise architecture, machine learning deployment, and digital transformation.",
   keywords: [
     "ATMA blog",
     "AI strategy blog",

@@ -67,7 +67,6 @@ export default function ArticleSchema({
       "Neuro-Symbolic AI",
       "Edge Robotics",
       "AI India",
-      "IIT Delhi AI Research",
       authorName,
     ].join(", "),
     inLanguage: "en-IN",
