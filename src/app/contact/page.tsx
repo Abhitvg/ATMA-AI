@@ -36,41 +36,36 @@ export default function Contact() {
     };
 
     try {
-      // Send inquiry directly to contact.atma.ai@gmail.com via FormSubmit
-      const mailPromise = fetch("https://formsubmit.co/ajax/contact.atma.ai@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: leadData.name,
-          email: leadData.email,
-          _replyto: leadData.email,
-          company: leadData.company || "Not provided",
-          service: leadData.service || "Not specified",
-          message: leadData.message,
-          _subject: `New Contact Inquiry from ${leadData.name || "Website Visitor"} — ATMA-AI`,
-          _template: "table",
-        }),
+      // Save lead to Firestore and trigger server-side email delivery in parallel
+      const emailPromise = (async () => {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leadData),
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok && data.success !== false, emailed: Boolean(data.emailed) };
+      })().catch((mailErr) => {
+        console.error("Email API error:", mailErr);
+        return { ok: false, emailed: false };
       });
 
-      // Keep storing the lead in Firestore without blocking email delivery
       const dbPromise = (async () => {
         try {
           const { collection, addDoc } = await import("firebase/firestore");
           const { db } = await import("@/lib/firebase");
           await addDoc(collection(db, "leads"), leadData);
+          return true;
         } catch (dbErr) {
           console.error("Firestore lead save error:", dbErr);
+          return false;
         }
       })();
 
-      const [mailRes] = await Promise.all([mailPromise, dbPromise]);
-      const mailData = await mailRes.json().catch(() => ({}));
+      const [emailResult, savedToDb] = await Promise.all([emailPromise, dbPromise]);
 
-      if (!mailRes.ok || mailData.success === "false" || mailData.success === false) {
-        throw new Error(mailData.message || "Failed to send email");
+      if (!savedToDb && !emailResult.emailed) {
+        throw new Error("Could not submit contact inquiry");
       }
 
       setSubmitted(true);
