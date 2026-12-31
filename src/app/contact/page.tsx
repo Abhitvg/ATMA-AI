@@ -4,7 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
-import { Mail, MapPin, Phone, Send, CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
+import { Mail, Phone, Send, CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -26,21 +26,52 @@ export default function Contact() {
     }
 
     const leadData = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      company: formData.get("company"),
-      service: formData.get("service"),
-      message: formData.get("message"),
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      company: String(formData.get("company") || "").trim(),
+      service: String(formData.get("service") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
       createdAt: new Date().toISOString(),
       source: "website_contact_form",
     };
 
     try {
-      // Lazy load Firebase to prevent bundle size bloat on initial render
-      const { collection, addDoc } = await import("firebase/firestore");
-      const { db } = await import("@/lib/firebase");
-      
-      await addDoc(collection(db, "leads"), leadData);
+      // Send inquiry directly to contact.atma.ai@gmail.com via FormSubmit
+      const mailPromise = fetch("https://formsubmit.co/ajax/contact.atma.ai@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: leadData.name,
+          email: leadData.email,
+          _replyto: leadData.email,
+          company: leadData.company || "Not provided",
+          service: leadData.service || "Not specified",
+          message: leadData.message,
+          _subject: `New Contact Inquiry from ${leadData.name || "Website Visitor"} — ATMA-AI`,
+          _template: "table",
+        }),
+      });
+
+      // Keep storing the lead in Firestore without blocking email delivery
+      const dbPromise = (async () => {
+        try {
+          const { collection, addDoc } = await import("firebase/firestore");
+          const { db } = await import("@/lib/firebase");
+          await addDoc(collection(db, "leads"), leadData);
+        } catch (dbErr) {
+          console.error("Firestore lead save error:", dbErr);
+        }
+      })();
+
+      const [mailRes] = await Promise.all([mailPromise, dbPromise]);
+      const mailData = await mailRes.json().catch(() => ({}));
+
+      if (!mailRes.ok || mailData.success === "false" || mailData.success === false) {
+        throw new Error(mailData.message || "Failed to send email");
+      }
 
       setSubmitted(true);
       setIsError(false);
@@ -98,17 +129,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-primary-light mb-1">Email</p>
-                        <a href="mailto:ceo@atma-ai.co.in" className="text-muted hover:text-accent transition-colors text-sm">ceo@atma-ai.co.in</a>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 shrink-0">
-                        <MapPin className="h-5 w-5 text-accent" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-primary-light mb-1">Office</p>
-                        <p className="text-muted text-sm">A-2, Yadav Complex, A-block,<br />Saket, New Delhi-110068</p>
+                        <a href="mailto:contact.atma.ai@gmail.com" className="text-muted hover:text-accent transition-colors text-sm">contact.atma.ai@gmail.com</a>
                       </div>
                     </div>
                     
@@ -128,7 +149,7 @@ export default function Contact() {
                     <p className="text-sm font-semibold text-primary-light mb-4">Why Work With Us</p>
                     <ul className="space-y-3">
                       {[
-                        "IIT & JNU alumni founding team",
+                        "Dedicated AI engineering team",
                         "50+ enterprise projects delivered",
                         "End-to-end AI & IT solutions",
                         "98% client retention rate",
@@ -168,7 +189,7 @@ export default function Contact() {
                       {isError && (
                         <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                           <AlertTriangle className="h-5 w-5 shrink-0" />
-                          <p>Something went wrong. Please try again or email us directly at ceo@atma-ai.co.in</p>
+                          <p>Something went wrong. Please try again or email us directly at contact.atma.ai@gmail.com</p>
                         </div>
                       )}
 

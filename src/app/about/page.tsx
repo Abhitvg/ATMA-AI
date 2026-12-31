@@ -34,19 +34,6 @@ export default function AboutPage() {
               name: "ATMA Consultancy Services",
               description: "Elite AI and IT consultancy specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics.",
               image: "https://atma-ai.co.in/logos/atma-logo.svg",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "A-2, Yadav Complex, A-block, Saket",
-                addressLocality: "New Delhi",
-                addressRegion: "Delhi",
-                postalCode: "110068",
-                addressCountry: "IN"
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: 28.5245,
-                longitude: 77.2108
-              },
               sameAs: [
                 "https://www.linkedin.com/company/atma-research-consultancy",
                 "https://www.instagram.com/atma.tvg"
