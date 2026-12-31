@@ -14,11 +14,13 @@ export default function ContactClient({ web3FormsKey }: ContactClientProps) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setIsError(false);
+    setErrorMessage("");
 
     const formData = new FormData(e.currentTarget);
 
@@ -39,52 +41,15 @@ export default function ContactClient({ web3FormsKey }: ContactClientProps) {
       source: "website_contact_form",
     };
 
-    try {
-      // Web3Forms free tier requires client-side browser submissions
-      const emailPromise = web3FormsKey
-        ? (async () => {
-            const res = await fetch("https://api.web3forms.com/submit", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-              },
-              body: JSON.stringify({
-                access_key: web3FormsKey,
-                subject: `New Contact Inquiry from ${leadData.name || "Website Visitor"} — ATMA-AI`,
-                from_name: "ATMA-AI Website Contact Form",
-                name: leadData.name,
-                email: leadData.email,
-                replyto: leadData.email,
-                company: leadData.company || "Not provided",
-                service: leadData.service || "Not specified",
-                message: leadData.message,
-              }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || !data.success) {
-              console.error("Web3Forms submission error:", res.status, data);
-              return { ok: false, emailed: false };
-            }
-            return { ok: true, emailed: true };
-          })().catch((mailErr) => {
-            console.error("Web3Forms error:", mailErr);
-            return { ok: false, emailed: false };
-          })
-        : (async () => {
-            const res = await fetch("/api/contact", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(leadData),
-            });
-            const data = await res.json().catch(() => ({}));
-            return { ok: res.ok && data.success !== false, emailed: Boolean(data.emailed) };
-          })().catch((mailErr) => {
-            console.error("Email API error:", mailErr);
-            return { ok: false, emailed: false };
-          });
+    const withTimeout = <T,>(promise: Promise<T>, ms: number, fallback: T): Promise<T> =>
+      Promise.race([
+        promise,
+        new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+      ]);
 
-      const dbPromise = (async () => {
+    // Save to Firestore best-effort with a short timeout so it can never hang the UI
+    const dbPromise = withTimeout(
+      (async () => {
         try {
           const { collection, addDoc } = await import("firebase/firestore");
           const { db } = await import("@/lib/firebase");
@@ -94,18 +59,97 @@ export default function ContactClient({ web3FormsKey }: ContactClientProps) {
           console.error("Firestore lead save error:", dbErr);
           return false;
         }
-      })();
+      })(),
+      4000,
+      false
+    );
 
-      const [emailResult, savedToDb] = await Promise.all([emailPromise, dbPromise]);
+    try {
+      const controller = new AbortController();
+      const abortTimer = setTimeout(() => controller.abort(), 12000);
 
-      if (!savedToDb && !emailResult.emailed) {
-        throw new Error("Could not submit contact inquiry");
+      let emailResult: { ok: boolean; emailed: boolean; message?: string };
+      try {
+        if (web3FormsKey) {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              access_key: web3FormsKey,
+              subject: `New Contact Inquiry from ${leadData.name || "Website Visitor"} — ATMA-AI`,
+              from_name: "ATMA-AI Website Contact Form",
+              name: leadData.name,
+              email: leadData.email,
+              replyto: leadData.email,
+              company: leadData.company || "Not provided",
+              service: leadData.service || "Not specified",
+              message: leadData.message,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            console.error("Web3Forms submission error:", res.status, data);
+            emailResult = {
+              ok: false,
+              emailed: false,
+              message: typeof data.message === "string" ? data.message : undefined,
+            };
+          } else {
+            emailResult = { ok: true, emailed: true };
+          }
+        } else {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(leadData),
+          });
+          const data = await res.json().catch(() => ({}));
+          emailResult = {
+            ok: res.ok && data.success !== false,
+            emailed: Boolean(data.emailed),
+            message: typeof data.error === "string" ? data.error : undefined,
+          };
+        }
+      } finally {
+        clearTimeout(abortTimer);
       }
 
-      setSubmitted(true);
-      setIsError(false);
+      if (emailResult.emailed) {
+        // Don't block UI on Firestore once email is delivered
+        void dbPromise;
+        setSubmitted(true);
+        setIsError(false);
+        return;
+      }
+
+      const savedToDb = await dbPromise;
+      if (savedToDb) {
+        setSubmitted(true);
+        setIsError(false);
+        return;
+      }
+
+      setErrorMessage(
+        emailResult.message ||
+          "Something went wrong. Please try again or email us directly at contact.atma.ai@gmail.com"
+      );
+      setIsError(true);
     } catch (error) {
       console.error("Error submitting form:", error);
+      const savedToDb = await dbPromise;
+      if (savedToDb) {
+        setSubmitted(true);
+        setIsError(false);
+        return;
+      }
+      setErrorMessage(
+        "Request timed out or failed. Please try again or email us directly at contact.atma.ai@gmail.com"
+      );
       setIsError(true);
     } finally {
       setIsSubmitting(false);
@@ -218,7 +262,7 @@ export default function ContactClient({ web3FormsKey }: ContactClientProps) {
                       {isError && (
                         <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                           <AlertTriangle className="h-5 w-5 shrink-0" />
-                          <p>Something went wrong. Please try again or email us directly at contact.atma.ai@gmail.com</p>
+                          <p>{errorMessage || "Something went wrong. Please try again or email us directly at contact.atma.ai@gmail.com"}</p>
                         </div>
                       )}
 
