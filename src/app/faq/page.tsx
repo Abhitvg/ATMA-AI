@@ -31,8 +31,8 @@ const faqs = [
     a: "Neuro-Symbolic AI combines the learning capabilities of neural networks with the logical reasoning of symbolic AI, creating models that are both powerful and highly explainable."
   },
   {
-    q: "Where is ATMA-AI located?",
-    a: "ATMA-AI is headquartered in Saket, New Delhi, India. We operate globally, serving clients across the US, UK, UAE, and India."
+    q: "Where does ATMA-AI operate?",
+    a: "ATMA-AI operates globally, serving clients across India, the US, UK, and UAE."
   },
   {
     q: "Does ATMA-AI build web applications?",
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "How can I partner with ATMA-AI?",
-    a: "You can reach out to us at ceo@atma-ai.co.in or use the contact form on our website to schedule an initial architecture consultation."
+    a: "You can reach out to us at contact.atma.ai@gmail.com or use the contact form on our website to schedule an initial architecture consultation."
   }
 ];
 

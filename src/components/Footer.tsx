@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, ArrowUpRight, ArrowUp } from "lucide-react";
+import { Mail, ArrowUpRight, ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const isDev = process.env.NODE_ENV === "development";
@@ -108,13 +108,9 @@ export default function Footer() {
           <div>
             <p className="font-heading font-semibold text-foreground text-sm uppercase tracking-wider mb-5">Get in Touch</p>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                <span className="text-sm text-muted">A-2, Yadav Complex, A-block, Saket, New Delhi-110068</span>
-              </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-accent shrink-0" />
-                <a href="mailto:ceo@atma-ai.co.in" className="text-sm text-muted hover:text-accent transition-colors">ceo@atma-ai.co.in</a>
+                <a href="mailto:contact.atma.ai@gmail.com" className="text-sm text-muted hover:text-accent transition-colors">contact.atma.ai@gmail.com</a>
               </li>
             </ul>
 

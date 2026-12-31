@@ -90,12 +90,6 @@ export async function generateMetadata(): Promise<Metadata> {
     category: "technology",
     manifest: "/manifest.json",
     metadataBase: new URL("https://atma-ai.co.in"),
-    other: {
-      "geo.region": "IN-DL",
-      "geo.placename": "New Delhi",
-      "geo.position": "28.5245;77.2108",
-      ICBM: "28.5245, 77.2108",
-    },
   };
 }
 
@@ -129,23 +123,10 @@ export default function RootLayout({
                 cssSelector: [".text-fluid-h2", ".text-fluid-p"]
               },
               description:
-                "Elite AI and IT consultancy specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics. Based in Saket, New Delhi.",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "A-2, Yadav Complex, A-block, Saket",
-                addressLocality: "New Delhi",
-                addressRegion: "Delhi",
-                postalCode: "110068",
-                addressCountry: "IN",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: 28.5245,
-                longitude: 77.2108,
-              },
+                "Elite AI and IT consultancy specializing in custom LLM deployment, enterprise architecture, neuro-symbolic AI research, and edge robotics.",
               contactPoint: {
                 "@type": "ContactPoint",
-                email: "ceo@atma-ai.co.in",
+                email: "contact.atma.ai@gmail.com",
                 contactType: "sales",
                 areaServed: ["IN", "US", "GB", "AE"],
                 availableLanguage: ["English", "Hindi"],

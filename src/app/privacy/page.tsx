@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
                 </p>
                 <h2>5. Contact Us</h2>
                 <p>
-                  If you have any questions about this privacy policy, please contact us at: <a href="mailto:ceo@atma-ai.co.in">ceo@atma-ai.co.in</a>.
+                  If you have any questions about this privacy policy, please contact us at: <a href="mailto:contact.atma.ai@gmail.com">contact.atma.ai@gmail.com</a>.
                 </p>
               </div>
             </AnimatedSection>
