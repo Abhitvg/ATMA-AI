@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Privacy policy for ATMA Consultancy Services.",
+};
 
 export default function PrivacyPolicy() {
   return (

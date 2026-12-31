@@ -101,7 +101,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "geo.placename": "New Delhi",
       "geo.position": "28.5245;77.2108",
       ICBM: "28.5245, 77.2108",
-      "google-adsense-account": "ca-pub-5024596573466584",
     },
   };
 }
@@ -314,18 +313,6 @@ export default function RootLayout({
           <Analytics />
           <SpeedInsights />
         </ThemeProvider>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5024596573466584"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
-        <Script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="257648"
-          data-cfasync="false"
-          strategy="lazyOnload"
-        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-YNCHBT3GWW"
           strategy="afterInteractive"

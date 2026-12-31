@@ -50,6 +50,7 @@ const services = [
     description:
       "High-performance, scalable systems designed for millions of users and zero downtime.",
     color: "from-green-400 to-emerald-500",
+    href: "services/enterprise-ai-solutions",
   },
   {
     icon: Cloud,
@@ -57,6 +58,7 @@ const services = [
     description:
       "Cloud-native migrations and DevOps pipelines that cut costs and accelerate deployment.",
     color: "from-orange-400 to-red-500",
+    href: "services",
   },
   {
     icon: Code2,
@@ -64,6 +66,7 @@ const services = [
     description:
       "End-to-end web and mobile applications using modern frameworks like Next.js, React, and Node.",
     color: "from-blue-400 to-indigo-500",
+    href: "services",
   },
   {
     icon: Shield,
@@ -71,6 +74,7 @@ const services = [
     description:
       "Zero-trust architecture, penetration testing, and compliance-first security implementations.",
     color: "from-yellow-400 to-amber-500",
+    href: "services",
   },
 ];
 
@@ -101,7 +105,7 @@ const founders = [
     role: "Co-Founder & CFO",
     institution: "BTech & Management, JNU",
     specialty: "Business Strategy & Development",
-    image: "/founders/pratyay.jpeg",
+    image: "/logos/atma-logo.webp",
   },
 ];
 
