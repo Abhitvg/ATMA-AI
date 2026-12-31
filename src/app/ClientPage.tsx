@@ -134,7 +134,7 @@ const values = [
     icon: GraduationCap,
     title: "Academic Rigor",
     description:
-      "Rooted in IIT and JNU research methodology. We understand the math behind the models.",
+      "Rooted in rigorous research methodology. We understand the math behind the models.",
   },
   {
     icon: Target,

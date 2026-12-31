@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us — ATMA Consultancy & Research | contact.atma.ai@gmail.com",
+  title: "Contact Us",
   description:
     "Get in touch with ATMA Consultancy Services. Schedule a consultation for AI integration, enterprise architecture, LLM deployment, or digital transformation. Email: contact.atma.ai@gmail.com",
   keywords: [

@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "Why choose ATMA AI for custom LLM implementation?",
-    a: "ATMA AI is an elite AI consultancy specializing in enterprise LLM deployment. Our founding team of IIT and JNU alumni ensures rigorous engineering standards, Zero-Trust security architectures, and highly optimized, cost-effective inference pipelines."
+    a: "ATMA AI is an elite AI consultancy specializing in enterprise LLM deployment. Our engineering team ensures rigorous engineering standards, Zero-Trust security architectures, and highly optimized, cost-effective inference pipelines."
   },
   {
     q: "How does a RAG (Retrieval-Augmented Generation) pipeline work?",

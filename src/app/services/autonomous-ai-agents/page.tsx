@@ -137,7 +137,7 @@ export default function AutonomousAgentsPage() {
             <h2 className="text-3xl font-bold font-heading text-primary-light text-center mb-12">Why Choose ATMA-AI?</h2>
             <div className="space-y-6">
               {[
-                "Unmatched academic rigor from IIT and JNU alumni.",
+                "Unmatched engineering rigor and production reliability.",
                 "Deterministic execution ensures zero unexpected API behaviors.",
                 "Human-in-the-loop (HITL) interfaces for critical business decisions.",
                 "Complete ownership of your models and data."

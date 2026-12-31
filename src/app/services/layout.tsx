@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "AI & IT Services — LLM Deployment, Enterprise Architecture, Cloud, E-Commerce",
   description:
-    "ATMA Consultancy delivers enterprise AI consulting, custom LLM deployment, GenAI integration, data science, cloud infrastructure (AWS/GCP/Azure), e-commerce development, and cybersecurity. IIT & JNU alumni team. New Delhi, India.",
+    "ATMA Consultancy delivers enterprise AI consulting, custom LLM deployment, GenAI integration, data science, cloud infrastructure (AWS/GCP/Azure), e-commerce development, and cybersecurity.",
   keywords: [
     "AI consulting services India",
     "LLM deployment service",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Services — ATMA Consultancy & Research",
     description:
-      "Enterprise AI, custom LLMs, cloud architecture, e-commerce, and cybersecurity from IIT & JNU alumni.",
+      "Enterprise AI, custom LLMs, cloud architecture, e-commerce, and cybersecurity.",
   },
   alternates: {
     canonical: "https://atma-ai.co.in/services",
