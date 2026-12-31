@@ -129,7 +129,11 @@ export async function POST(request: Request) {
     }
 
     // 3. Web3Forms API
-    if (process.env.WEB3FORMS_ACCESS_KEY) {
+    const web3FormsKey =
+      process.env.WEB3FORMS_ACCESS_KEY ||
+      process.env.Web3Forms ||
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (web3FormsKey) {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -137,7 +141,7 @@ export async function POST(request: Request) {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: process.env.WEB3FORMS_ACCESS_KEY,
+          access_key: web3FormsKey,
           subject,
           from_name: "ATMA-AI Website Contact Form",
           name,
