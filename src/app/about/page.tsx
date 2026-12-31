@@ -2,7 +2,7 @@ import ClientAbout from "./ClientAbout";
 
 export async function generateMetadata() {
   const title = "About ATMA Consultancy | Enterprise LLM & Neuro-Symbolic AI in Delhi";
-  const description = "Founded by IIT Delhi & JNU alumni, ATMA Consultancy Services is an elite AI strategy firm in New Delhi specializing in custom LLM deployment, enterprise architecture, and advanced ML pipelines.";
+  const description = "ATMA Consultancy Services is an elite AI strategy firm in New Delhi specializing in custom LLM deployment, enterprise architecture, and advanced ML pipelines.";
 
   return {
     title: title,
@@ -47,26 +47,6 @@ export default function AboutPage() {
                 latitude: 28.5245,
                 longitude: 77.2108
               },
-              founders: [
-                { 
-                  "@type": "Person", 
-                  name: "Abhishek Singh", 
-                  jobTitle: "Co-Founder & CEO",
-                  sameAs: ["https://www.linkedin.com/in/abhisheksingh22141"]
-                },
-                { 
-                  "@type": "Person", 
-                  name: "Avadhesh Kumar", 
-                  jobTitle: "Co-Founder & CTO",
-                  sameAs: ["https://www.linkedin.com/in/avadhak"]
-                },
-                { 
-                  "@type": "Person", 
-                  name: "Chirag Beniwal", 
-                  jobTitle: "Co-Founder & CMO",
-                  sameAs: ["https://www.linkedin.com/in/chirag-beniwal-08691a1b4"]
-                }
-              ],
               sameAs: [
                 "https://www.linkedin.com/company/atma-research-consultancy",
                 "https://www.instagram.com/atma.tvg"

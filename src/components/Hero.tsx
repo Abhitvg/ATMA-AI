@@ -5,7 +5,7 @@ import { DeferredNetworkBackground, StatCounter } from "./HeroClientIslands";
 const stats = [
   { target: 50, suffix: "+", isFloat: false, label: "Projects Delivered" },
   { target: 99.9, suffix: "%", isFloat: true, label: "Uptime SLA" },
-  { target: 4, suffix: "", isFloat: false, label: "IIT/JNU Founders" },
+  { target: 15, suffix: "+", isFloat: false, label: "Years Experience" },
 ];
 
 export default function Hero() {
@@ -48,9 +48,8 @@ export default function Hero() {
 
             {/* Sub-headline */}
             <p className="text-base md:text-xl text-muted leading-relaxed max-w-xl mb-8 md:mb-10">
-              Founded by IIT Delhi &amp; JNU alumni, we deploy secure LLM
-              infrastructure, neuro-symbolic AI, and robust data pipelines for
-              global businesses.
+              We deploy secure LLM infrastructure, neuro-symbolic AI, and
+              robust data pipelines for global businesses.
             </p>
 
             {/* CTAs */}

@@ -5,46 +5,18 @@ import Footer from "@/components/Footer";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   return {
     title: "Frequently Asked Questions | ATMA-AI",
-    description: "Answers to the most common questions about ATMA-AI, our founders, services, and AI consulting process.",
+    description: "Answers to the most common questions about ATMA-AI, our services, and AI consulting process.",
     openGraph: {
       title: "Frequently Asked Questions | ATMA-AI",
-      description: "Answers to the most common questions about ATMA-AI, our founders, services, and AI consulting process.",
+      description: "Answers to the most common questions about ATMA-AI, our services, and AI consulting process.",
     },
   };
 }
 
 const faqs = [
   {
-    q: "Who founded ATMA-AI?",
-    a: "ATMA-AI was founded by Abhishek Singh (CEO), Avadhesh Kumar (CTO), and Chirag Beniwal (CMO). They are distinguished alumni of JNU and IIT Delhi."
-  },
-  {
     q: "What does ATMA-AI do?",
     a: "ATMA-AI is an elite AI and IT consultancy. We build and deploy custom enterprise architecture, tailored Large Language Models (LLMs), and neuro-symbolic AI systems for businesses."
-  },
-  {
-    q: "Who is Abhishek Singh?",
-    a: "Abhishek Singh is the Co-Founder and CEO of ATMA-AI. He brings visionary leadership and deep expertise in full-stack architecture and AI systems integration."
-  },
-  {
-    q: "What is Abhishek Singh's background?",
-    a: "Abhishek Singh holds a Master's degree from Jawaharlal Nehru University. He has successfully architected systems for government institutions and large e-commerce enterprises."
-  },
-  {
-    q: "Who is Avadhesh Kumar?",
-    a: "Avadhesh Kumar is the Co-Founder and CTO of ATMA-AI. He specializes in scalable machine learning pipelines and cloud-native infrastructure."
-  },
-  {
-    q: "What is Avadhesh Kumar's background?",
-    a: "Avadhesh Kumar is an alumnus of the Indian Institute of Technology (IIT) Delhi. He is known for building highly scalable platforms, including major educational tech initiatives."
-  },
-  {
-    q: "Who is Chirag Beniwal?",
-    a: "Chirag Beniwal is the Co-Founder and CMO of ATMA-AI. He bridges the gap between enterprise strategy and complex technical systems."
-  },
-  {
-    q: "What is Chirag Beniwal's background?",
-    a: "Chirag Beniwal holds a Master's degree from Jawaharlal Nehru University. His background is rooted in robust data engineering and high-throughput backend architecture."
   },
   {
     q: "What is Custom LLM Deployment?",

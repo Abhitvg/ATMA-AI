@@ -2,13 +2,13 @@
 
 > ATMA is a technology consultancy that guides enterprise clients from AI research to production deployment.
 
-ATMA, founded by IIT and JNU alumni, provides custom LLM deployments, RAG pipelines, cloud‑native infrastructure, full‑stack applications, and cybersecurity services as a long‑term technology partner.
+ATMA provides custom LLM deployments, RAG pipelines, cloud‑native infrastructure, full‑stack applications, and cybersecurity services as a long‑term technology partner.
 
 ## Home
 - [Home (English)](https://atma-ai.co.in): Overview of ATMA’s consultancy services and expertise.
 
 ## About
-- [About (English)](https://atma-ai.co.in/en/about): Company background, mission, and founding team.
+- [About (English)](https://atma-ai.co.in/en/about): Company background and mission.
 - [About (Hindi)](https://atma-ai.co.in/hi/about): Hindi version of the company overview.
 - [About (www)](https://www.atma-ai.co.in/about): Alternate domain version of the about page.
 
@@ -31,14 +31,6 @@ ATMA, founded by IIT and JNU alumni, provides custom LLM deployments, RAG pipeli
 - [Contact (English)](https://atma-ai.co.in/en/contact): Contact form and company communication details.
 - [Contact (Hindi)](https://atma-ai.co.in/hi/contact): Hindi version of the contact information.
 - [Contact (www)](https://www.atma-ai.co.in/contact): Alternate domain version of the contact page.
-
-## Team
-- [Team – Abhishek Singh (English)](https://atma-ai.co.in/en/team/abhishek-singh): Profile of Abhishek Singh, including role and background.
-- [Team – Abhishek Singh (Hindi)](https://atma-ai.co.in/hi/team/abhishek-singh): Hindi version of Abhishek Singh’s profile.
-- [Team – Avadhesh Kumar (English)](https://atma-ai.co.in/en/team/avadhesh-kumar): Profile of Avadhesh Kumar, including role and background.
-- [Team – Avadhesh Kumar (Hindi)](https://atma-ai.co.in/hi/team/avadhesh-kumar): Hindi version of Avadhesh Kumar’s profile.
-- [Team – Chirag Beniwal (English)](https://atma-ai.co.in/en/team/chirag-beniwal): Profile of Chirag Beniwal, including role and background.
-- [Team – Chirag Beniwal (Hindi)](https://atma-ai.co.in/hi/team/chirag-beniwal): Hindi version of Chirag Beniwal’s profile.
 
 ## FAQ
 - [FAQ (English)](https://atma-ai.co.in/en/faq): Frequently asked questions about ATMA’s services and engagement model.

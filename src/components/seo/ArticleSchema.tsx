@@ -4,7 +4,6 @@ interface ArticleSchemaProps {
   title: string;
   description: string;
   authorName: string;
-  authorSlug: "abhishek-singh" | "avadhesh-kumar" | "chirag-beniwal";
   datePublished: string; // ISO 8601
   dateModified?: string;
   slug: string;
@@ -15,14 +14,12 @@ export default function ArticleSchema({
   title,
   description,
   authorName,
-  authorSlug,
   datePublished,
   dateModified,
   slug,
   imageUrl = "https://atma-ai.co.in/logos/atma-logo.svg",
 }: ArticleSchemaProps) {
   const articleUrl = `https://atma-ai.co.in/research/${slug}`;
-  const authorUrl = `https://atma-ai.co.in/founders/${authorSlug}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -34,16 +31,10 @@ export default function ArticleSchema({
     datePublished,
     dateModified: dateModified || datePublished,
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: authorName,
-      url: authorUrl,
-      "@id": `${authorUrl}#person`,
-      worksFor: {
-        "@type": "Organization",
-        name: "ATMA Consultancy Services",
-        url: "https://atma-ai.co.in",
-        "@id": "https://atma-ai.co.in/#organization",
-      },
+      url: "https://atma-ai.co.in",
+      "@id": "https://atma-ai.co.in/#organization",
     },
     publisher: {
       "@type": "Organization",

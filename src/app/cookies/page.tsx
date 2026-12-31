@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
+
+export const metadata: Metadata = {
+  title: "Cookies Policy",
+  description: "Cookies policy for ATMA Consultancy Services.",
+};
 
 export default function CookiesPolicy() {
   return (

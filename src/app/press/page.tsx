@@ -7,10 +7,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: "ATMA-AI in the News | Press & Media Mentions",
-    description: "Read the latest news, press releases, and media mentions about ATMA Consultancy Services and its founders.",
+    description: "Read the latest news, press releases, and media mentions about ATMA Consultancy Services.",
     openGraph: {
       title: "ATMA-AI in the News | Press & Media Mentions",
-      description: "Read the latest news, press releases, and media mentions about ATMA Consultancy Services and its founders.",
+      description: "Read the latest news, press releases, and media mentions about ATMA Consultancy Services.",
     },
   };
 }
@@ -21,12 +21,6 @@ const mentions = [
     publication: "Tech News India",
     date: "2024-05-15",
     url: "https://example.com/news/atma-ai-edtech-llm"
-  },
-  {
-    title: "IIT Delhi Alumnus Avadhesh Kumar Launches Enterprise AI Firm",
-    publication: "Startup Times",
-    date: "2024-02-10",
-    url: "https://example.com/news/avadhesh-kumar-atma-ai"
   },
   {
     title: "How ATMA Consultancy is Redefining Civic Tech",

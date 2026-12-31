@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "Terms of service for ATMA Consultancy Services.",
+};
 
 export default function TermsOfService() {
   return (

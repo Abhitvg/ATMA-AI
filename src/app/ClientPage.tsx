@@ -50,6 +50,7 @@ const services = [
     description:
       "High-performance, scalable systems designed for millions of users and zero downtime.",
     color: "from-green-400 to-emerald-500",
+    href: "services/enterprise-ai-solutions",
   },
   {
     icon: Cloud,
@@ -57,6 +58,7 @@ const services = [
     description:
       "Cloud-native migrations and DevOps pipelines that cut costs and accelerate deployment.",
     color: "from-orange-400 to-red-500",
+    href: "services",
   },
   {
     icon: Code2,
@@ -64,6 +66,7 @@ const services = [
     description:
       "End-to-end web and mobile applications using modern frameworks like Next.js, React, and Node.",
     color: "from-blue-400 to-indigo-500",
+    href: "services",
   },
   {
     icon: Shield,
@@ -71,37 +74,7 @@ const services = [
     description:
       "Zero-trust architecture, penetration testing, and compliance-first security implementations.",
     color: "from-yellow-400 to-amber-500",
-  },
-];
-
-const founders = [
-  {
-    name: "Abhishek Singh",
-    role: "Co-Founder & CEO",
-    institution: "Master's, JNU",
-    specialty: "Full-Stack AI Architecture",
-    image: "/founders/abhishek.webp",
-  },
-  {
-    name: "Avadhesh Kumar",
-    role: "Co-Founder & CTO",
-    institution: "Master's, IIT Delhi",
-    specialty: "Edge AI & Neuro-Symbolic Systems",
-    image: "/founders/avadhesh.webp",
-  },
-  {
-    name: "Chirag Beniwal",
-    role: "Co-Founder & CMO",
-    institution: "Master's, JNU",
-    specialty: "Data Engineering & Systems",
-    image: "/founders/chirag.webp",
-  },
-  {
-    name: "Kumar Pratyay",
-    role: "Co-Founder & CFO",
-    institution: "BTech & Management, JNU",
-    specialty: "Business Strategy & Development",
-    image: "/founders/pratyay.jpeg",
+    href: "services",
   },
 ];
 
@@ -253,68 +226,6 @@ function ServicesSection() {
               </AnimatedSection>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FoundersSection() {
-  return (
-    <section className="py-28 relative bg-primary-deeper">
-      <div className="absolute inset-0 bg-grid opacity-20" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <AnimatedSection className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-3">
-            Leadership
-          </p>
-          <h2 className="text-fluid-h2 font-bold font-heading mb-5 text-primary-light">
-            Built by India&apos;s{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-400">
-              Best Minds
-            </span>
-          </h2>
-          <p className="text-fluid-p text-muted leading-relaxed">
-            Our founding team brings elite academic training from IIT and JNU,
-            combined with deep industry experience.
-          </p>
-        </AnimatedSection>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {founders.map((founder, i) => (
-            <AnimatedSection key={i} delay={i * 0.1}>
-              <div className="group relative glass-card rounded-2xl p-8 text-center transition-all duration-500 tilt-card gradient-border-hover hover:-translate-y-2">
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden border-2 border-accent/30 group-hover:border-accent/80 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.3)] transition-all duration-500 relative">
-                  <Image
-                    src={founder.image}
-                    alt={founder.name}
-                    fill
-                    sizes="96px"
-                    loading="lazy"
-                    className={`group-hover:scale-110 transition-transform duration-500 ${
-                      founder.name === "Kumar Pratyay"
-                        ? "object-contain p-3 opacity-60"
-                        : "object-cover object-top"
-                    }`}
-                  />
-                </div>
-                <h3 className="text-xl font-bold font-heading text-primary-light mb-1 relative inline-block">
-                  {founder.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-500" />
-                </h3>
-                <p className="text-accent text-sm font-medium mt-2 mb-3">
-                  {founder.role}
-                </p>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium mb-4">
-                  <GraduationCap className="h-3 w-3" />
-                  {founder.institution}
-                </div>
-                <p className="text-muted text-sm">{founder.specialty}</p>
-              </div>
-            </AnimatedSection>
-          ))}
         </div>
       </div>
     </section>
@@ -625,7 +536,6 @@ export default async function ClientPage() {
       <main className="flex-grow">
         <Hero />
         <ServicesSection />
-        <FoundersSection />
         <PortfolioSection />
         <TrustedBySection />
         <LatestInsightsSection />

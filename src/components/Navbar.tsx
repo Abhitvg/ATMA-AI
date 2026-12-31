@@ -93,7 +93,7 @@ export default function Navbar() {
           </Link>
           
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
@@ -176,7 +176,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Toggle & Theme */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -191,13 +191,13 @@ export default function Navbar() {
 
       {/* Mobile Menu Backdrop */}
       <div 
-        className={`md:hidden fixed inset-0 bg-primary-dark/60 backdrop-blur-sm z-[-1] transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`lg:hidden fixed inset-0 bg-primary-dark/60 backdrop-blur-sm z-[-1] transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         onClick={() => setIsOpen(false)}
       />
 
       {/* Mobile Menu — CSS transition, no framer-motion */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-out absolute w-full top-20 ${
+        className={`lg:hidden overflow-hidden transition-all duration-300 ease-out absolute w-full top-20 ${
           isOpen ? "max-h-[500px] opacity-100 shadow-[0_20px_40px_rgba(0,0,0,0.5)]" : "max-h-0 opacity-0"
         } bg-primary-dark/95 backdrop-blur-2xl border-b border-border`}
       >
